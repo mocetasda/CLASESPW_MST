@@ -101,7 +101,7 @@ public class Colegio {
     }
 
     //ordenarPornota
-    public void ordenarPornota (){
+    /*public void ordenarPornota (){
         Arrays.sort(listaAlumnos, new Comparator<Alumno>() {
             @Override
             public int compare(Alumno a1, Alumno a2) {
@@ -111,7 +111,8 @@ public class Colegio {
                 return Double.compare(a2.getNota(), a1.getNota());
             }
         });
-    }
+    }*/
+
 
     public String getNombre() {
         return nombre;
