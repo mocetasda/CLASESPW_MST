@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 public class Equipo {
 
@@ -12,7 +13,7 @@ public class Equipo {
     public Equipo (){};
     public Equipo (String nombre, int presupuesto){
         this.nombre = nombre;
-        this.presupuesto = presupuesto>100000000 ? 1000000 : presupuesto;
+        this.presupuesto = presupuesto>10000000 ? 1000000 : presupuesto;
         this.plantilla = new ArrayList<>();
         // this.punto = 0
         // this calidad
@@ -31,7 +32,50 @@ public class Equipo {
     // fichar
     //vender
     //mostrarJugadores
-    // mostrarEstrella
+    // mostrarEstrellañ
+
+    public void venderJugador(int id){
+        boolean borrado=plantilla.removeIf(new Predicate<Jugador>() {
+            @Override
+            public boolean test(Jugador jugador) {
+                return jugador.getId() == id;
+            }
+        });
+        /*for (Jugador item:plantilla){
+            if(item.getId() == id){
+                presupuesto += item.getPrecio();
+                plantilla.remove(item);
+                System.out.println("Jugador vendido por "+item.getPrecio());
+                return;
+            }
+        }*/
+        System.out.println(borrado ? "Borrado correctamente" : "No se encuentra");
+
+    }
+    public void ficharJugador (Jugador jugador){
+        if(presupuesto>jugador.getPrecio() && plantilla.size()<3){
+        this.presupuesto -= jugador.getPrecio();
+        this.plantilla.add(jugador);
+            System.out.println("Fichado!!");
+        }else{
+            System.out.println("No tienes suficiente dinero");
+        }
+    };
+
+    public void mostrarJugadoresEstrella(){
+        for(Jugador item:plantilla){
+            if(item.isEstrella()){
+                item.mostrarDatos();
+            }
+        }
+    }
+
+    public void mostrarJugadores (){
+        for (Jugador item:plantilla){
+            System.out.println("Mostrando datos de " +item.getNombre());
+            item.mostrarDatos();
+        }
+    }
 
     //TODO->cOMPLETAR EL MODELO DE LA LIGA
     /*
@@ -45,7 +89,7 @@ public class Equipo {
 
     public void mostrarDatos(){
         System.out.println("nombre = " +nombre);
-        System.out.println("nombre = " +presupuesto);
+        System.out.println("presupuesto = " +presupuesto);
     }
     public String getNombre() {
         return nombre;
